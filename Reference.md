@@ -368,7 +368,7 @@ You can define functions in the Patch Manager that can be run.
 
 ```scss
 @function double($value) {
-    @return $value * 2
+    @return $value * 2;
 }
 ```
 
@@ -379,6 +379,23 @@ Which can then be used in a patch like follows
     capacityUnits: double($value); // Normal call syntax
     initialUnits: $value:double(); // "Member call" syntax
 }
+```
+
+Functions can also have default arguments
+
+```scss
+@function $double($value: 5) {
+    @return $value * 2;
+}
+```
+
+### Closures
+
+You can also define closures, anonymous scope capturing functions, inline with values
+
+```
+$double: @function($value) { @return $value*2; };
+$two: $double($value);
 ```
 
 # Builtin Library
