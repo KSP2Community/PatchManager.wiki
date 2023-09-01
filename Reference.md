@@ -393,9 +393,10 @@ Functions can also have default arguments
 
 You can also define closures, anonymous scope capturing functions, inline with values
 
-```
+```scss
+@use 'builtin:functional';
 $double: @function($value) { @return $value*2; };
-$two: $double($value);
+$two: $double:invoke($value);
 ```
 
 # Builtin Library
