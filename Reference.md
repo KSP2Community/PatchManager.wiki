@@ -498,7 +498,7 @@ $minCommRange: 1000000000;
                     MyDefinitionStringProperty: "initial value of the property";
                 }
             }
-            /* Adds your module section to Parts Manager
+            /* Adds your module section to Parts Manager */
             PAMModuleVisualsOverride: +[
                 {
                     PartComponentModuleName: "PartComponentModule_MyCustomModule",
@@ -507,7 +507,7 @@ $minCommRange: 1000000000;
                     ShowFooter: false
                 }
             ];
-            /* Define sorting for your module
+            /* Define sorting for your module */
             PAMModuleSortOverride: +[
                 {
                     PartComponentModuleName: "PartComponentModule_MyCustomModule",
