@@ -415,7 +415,7 @@ The following patch multiplies the amount of resources all parts can store by 5
 
 ```scss
 :parts {
-    * > ResourceContainers > * {
+    * > resourceContainers > * {
         capacityUnits: *5;
         initialUnits: *5;
     }
