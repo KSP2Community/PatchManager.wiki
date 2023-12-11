@@ -92,6 +92,7 @@ Patch Manager uses a system of selectors to match what it is trying to transform
 | +element         | +hydrogen          | Means that this adds the element on the righthand side to the parent             |
 | ~.element        | ~.Gimbal           | Select all w/o the element                                                       |
 | ~#name           | ~#booster*         | Select all that do not have a name like such                                     |
+| %element         | %hydrogen          | Select all of said element if it exists, otherwise create one and select it      |
 
 Some differences from CSS to note
 
@@ -256,7 +257,7 @@ $x > 0                          // true if x is greater than 0 else false
 [SubExpression]<[SubExpression] // Comparison
 $x < 0                          // true if x is less than 0 else false
 
-[SubExpression]=[SubExpression] // Comparison
+[SubExpression]==[SubExpression] // Comparison
 $x = 0                          // true if x equal to 0 else false
 
 [SubExpression]!=[SubExpression] // Comparison (glyph is "!" followed by "=")
@@ -284,7 +285,7 @@ max(1,2,3,4)                        // Get the max value between 1,2,3 and 4
 [1,2,3]:append(4)                       // Results in [1,2,3,4] 
 
 [SubExpression] if [SubExpression] else [SubExpression] // Ternary
-5 if ($x % 2) = 0 else 3            // results in 5 if x is even, otherwise 3
+5 if ($x % 2) == 0 else 3            // results in 5 if x is even, otherwise 3
 ```
 
 ## Special Variables
