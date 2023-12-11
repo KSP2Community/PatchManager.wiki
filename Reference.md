@@ -323,13 +323,15 @@ $x: 5;                  // Define a top level variable, these are global for the
 
 @define-stage 'pre',5;  // Defines a stage for this patch file to use,
                         // stages are per mod so you can use them across patch files
-                        // as long as you define them the same way (a good use for libraries!)
+                        // and you only have to define them in one file, you can call this one stages.patch (make sure it is not a library!)
                         // The value after is the "priority" which is any number,
-                        // the priority system runs from lowest to highest.
+                        // the priority system runs from lowest to highest, within this mod
                         // Note for using other mods stages,
                         // when using the @stage attribute,
                         // just prepend the guid to the stage name
                         // Like "com.github.x606.spacewarp:pre"
+                        // Other patches using this stage outside of this mod will be run at the same time as the stage within the mod
+@define-global-stage 'something', 10; // Works like above, except the priority is global, and not within the mod
 ```
 
 ## Conditional Patching
