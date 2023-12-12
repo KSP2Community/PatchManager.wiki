@@ -33,4 +33,24 @@ For this you want to add the following after the part where you add your modules
 
 # Advanced Patching Tutorials
 ## Capturing values from modules of part(s) that have a specific module and using that value
-\[TBD]
+There may be times where you want to add a module whose values depend on those in another module, or only if it has another module *and* a value in that module is above a specific number. For this you are going to want to use capture selectors, a variant of the `.class` selector meant for you to run code in the selector to add variables to the current scope and the like. The syntax for this selector is `.class:[...]` where `...` is a semicolon separated (and terminated) list of statements running inside the "scope" of the module. To put this into use in an example for the purposes of the tutorial, we are going to capture the communication range of parts that have an antennae, and add a custom module with this communication range.
+
+```scss
+// This is going to be a part based selection
+:parts {
+    // Now let's do our "class capture", the .Module_DataTransmitter is the module for an antenna
+    .Module_DataTransmitter:[
+        $commRange: $$CommunicationRange; // And this is our capture, where we are capturing the object local value $$CommunicationRange from the Antenna module, and storing it in a scope local variable of $commRange
+    ] {
+        // In this scope $commRange is accessable, but $$CommunicationRange is not
+        // Add the module like usual
+        +Module_Test {
+            // And the data
+            +Data_Test {
+                // Setting the value of Test inside the data to our captured value
+                Test: $commRange;
+            }
+        }
+    }
+}
+```
