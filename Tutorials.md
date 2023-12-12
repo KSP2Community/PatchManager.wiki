@@ -1,8 +1,24 @@
 # Simple Patching Tutorials
 ## Changing the mass of a single part in the game
 \[TBD]
-
+## Adding a type of resource to a part that already has a resource container
+\[TBD]
+## Adding a simple module to a part
+\[TBD]
+## Changing the crew capacity of a part
+## Creating a new resource
+\[TBD]
+## Creating a new recipe
+\[TBD]
 # Intermediate Patching Tutorials
+## Increasing the crew capacities of a part
+\[TBD]
+## Replacing a resource in a part
+\[TBD]
+## Adding a module to all parts that have a certain module
+\[TBD]
+## Increasing the crew capacity of all crewed parts
+\[TBD]
 ## Adding PAM overrides for modules added to parts
 So, you've added a module to your part, but you want it to show up in the PAM (Part Action Manager), as this does not happen by default.
 For this you want to add the following after the part where you add your modules
@@ -54,3 +70,5 @@ There may be times where you want to add a module whose values depend on those i
     }
 }
 ```
+## Patching JSON files that aren't of the default loaded rulesets
+\[TBD]
